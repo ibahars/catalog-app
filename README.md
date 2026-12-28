@@ -1,57 +1,44 @@
-# 📱 Flutter E-Commerce Catalog App
+# Catalog App
 
-A mobile catalog application built with Flutter, featuring real-time API integration, dynamic search functionality, and a complete shopping basket workflow.
+A small shopping app built with Flutter. You browse products from a REST API, search them, open their details and add them to a basket.
 
-## 🚀 Key Features
+This is a practice project. I used it to go through the main steps of an online store in Flutter, from loading the products to a simulated checkout.
 
-- **Dynamic Product Feed:** Fetches real-time data from a remote REST API with automated data cleaning for price formatting.
-- **Real-time Search:** Integrated filtering system that allows users to instantly find products by name.
-- **Detailed Product Views:** Rich product pages displaying high-resolution images, pricing, and technical descriptions.
-- **Shopping Basket System:** Persistent basket management with total cost calculation and a simulated checkout process.
-- **Optimized Web Rendering:** Utilizes specialized HTML rendering to bypass cross-origin (CORS) restrictions for seamless image loading.
-- **Premium UI/UX:** Features a modern promotional banner, responsive grid layouts, and an intuitive navigation flow.
+**Flutter · Dart · REST API**
 
-## 🛠️ Tech Stack
+## The idea
 
-- **Framework:** [Flutter](https://flutter.dev) (Cross-platform support)
-- **Language:** [Dart](https://dart.dev)
-- **State Management:** StatefulWidget for reactive UI updates and filtering
-- **Networking:** HTTP client for asynchronous JSON data fetching
+Many small sellers show their products through social media posts and take orders by message. It works, but customers have to scroll to find a product and ask for the price of each one.
 
-## 📂 Project Structure
+What they are missing is often not a full e-commerce system, only a clean catalog: products, prices, a search box and a basket. This app is a simple version of that. Because the products come from an API, the same interface could show another seller's catalog by changing the data source.
 
-```text
-lib/
-├── models/          # Data models for Products and Basket items
-├── screens/         # UI Screens (Discover, Product Detail, Basket)
-├── services/        # API service and networking logic
-├── widgets/         # Reusable UI components like ProductCard
-└── main.dart        # Application entry point
+## Features
 
-```
+- Product grid loaded from a remote API
+- Search by name while typing
+- Product page with image, price and description
+- Basket with a running total
+- Simulated checkout, with no real payment
 
-## ⚙️ Installation & Usage
+## A technical detail: images from another server
 
-1. **Clone the repository and fetch dependencies:**
+Flutter draws web pages on a canvas, and to do that it needs direct access to the image data. Browsers block this when the images come from another server that doesn't explicitly allow it (CORS). The product data loads, but the pictures don't.
+
+A normal HTML `<img>` element doesn't have this restriction, because it only displays the image and never hands the data to the page. So I placed real `<img>` elements inside the Flutter layout with `HtmlElementView`.
+
+The trade-off is that this code uses browser-only libraries, so the app currently runs on the web and not on Android or iOS. The next step would be Flutter's own `Image.network`, which newer versions can fall back to an `<img>` element when needed. That would remove the custom code and open the app to mobile as well.
+
+## Running it locally
+
+You need a recent version of [Flutter](https://docs.flutter.dev/get-started/install) (Dart 3.11 or newer) and Chrome.
 
 ```bash
+git clone https://github.com/ibahars/catalog-app.git
+cd catalog-app
 flutter pub get
-
+flutter run -d chrome
 ```
 
-2. **Run the application:**
+## Author
 
-- For Mobile (iOS/Android):
-
-```bash
-flutter run
-
-```
-
-- For Web (with optimized rendering):
-
-```bash
-flutter run -d chrome --web-renderer html
-
-```
-
+**Bahar Işıklı** · [GitHub](https://github.com/ibahars)
